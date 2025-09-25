@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Art Of Dry Cutting | Best Stylist in Houston</title>
-  <meta name="description" content="JT Hair — the best stylist in Houston, balayage specialist of Houston, and dark Asian hair expert. Discover the art of dry cutting for natural movement, texture, and precision. New customers get 50% OFF haircuts.">
+  <title>The Art Of Dry Cutting | JT Hair Salon</title>
+  <meta name="description" content="JT Hair — balayage specialist of Houston and dark Asian hair expert. Discover the art of dry cutting for natural movement, texture, and precision. New customers get 50% OFF haircuts.">
   <style>
     :root{
       --bg:#0b0b0b;
@@ -12,48 +12,125 @@
       --line:rgba(255,255,255,0.1);
       --card:rgba(255,255,255,0.03);
       --accent:#ffcc00;
+      --crop-top: 10px;
+      --crop-right: 6px;
+      --crop-bottom: 28px;
+      --crop-left: 6px;
+      --img-radius: 12px;
     }
     *{box-sizing:border-box}
     body{
       margin:0;
-      background: radial-gradient(1200px 600px at 70% -10%, rgba(255,255,255,0.06), transparent 60%) , var(--bg);
+      background: radial-gradient(1200px 600px at 70% -10%, rgba(255,255,255,0.06), transparent 60%), var(--bg);
       color:var(--text);
-      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-family: "Montserrat", Arial, sans-serif;
       line-height:1.75;
       -webkit-font-smoothing:antialiased;
       text-rendering:optimizeLegibility;
     }
 
-    .topbar{
-      display:flex;
-      justify-content:flex-end;
-      padding:16px 20px;
+    /* ===== Sticky Top Menu ===== */
+    .site-header{
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,0.6);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: saturate(140%) blur(6px);
     }
-    .ghost-btn{
+    .top-nav{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-left,.nav-center,.nav-right{
+      display:flex; align-items:center; gap:14px;
+    }
+    .nav-center{ justify-content:center; }
+    .nav-right{ justify-content:flex-end; }
+
+    .btn-ghost,.nav-link{
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      letter-spacing:.3px;
+    }
+    .btn-ghost{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,0.02);
+      transition: background .2s, border-color .2s, transform .15s;
+      white-space: nowrap;
+    }
+    .btn-ghost:hover{
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.22);
+      transform: translateY(-1px);
+    }
+
+    .nav-list{ display:flex; align-items:center; gap:16px; list-style:none; padding:0; margin:0; }
+    .nav-link{ opacity:.95; transition: opacity .2s, background .2s; }
+    .nav-link:hover{ opacity:1; background: rgba(255,255,255,0.06); }
+
+    /* ===== Dropdown (stays open) ===== */
+    .dropdown{ position:relative; }
+    .dropdown-toggle{
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      letter-spacing: .3px;
+      cursor: default;
+    }
+    .dropdown-toggle:hover{
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.22);
+    }
+    .caret{ font-size:.9em; opacity:.9; }
+
+    .dropdown-menu{
+      position:absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      padding:8px;
+      background:#111;
+      border:1px solid var(--line);
+      border-radius:12px;
+      box-shadow: 0 12px 28px rgba(0,0,0,.35);
+      display:none;
+      z-index: 1001;
+    }
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu{
+      display:block;
+    }
+
+    .dropdown-menu a{
+      display:block;
+      padding:10px 12px;
       color:var(--text);
       text-decoration:none;
-      border:1px solid var(--line);
-      padding:8px 14px;
-      border-radius:8px;
+      border-radius:10px;
       font-weight:600;
-      transition:transform .15s ease, background .2s ease, border-color .2s ease;
-      background:rgba(255,255,255,0.02);
-      backdrop-filter:saturate(140%);
     }
-    .ghost-btn:hover{
-      background:rgba(255,255,255,0.06);
-      border-color:rgba(255,255,255,0.22);
-      transform:translateY(-1px);
-    }
+    .dropdown-menu a:hover{ background:rgba(255,255,255,0.06); }
 
+    /* ===== Page Layout ===== */
     .wrap{
       max-width: 880px;
-      margin: 24px auto 72px;
+      margin: 18px auto 72px;
       padding: 0 20px;
     }
-
     .card{
-      margin: 0 auto;
+      margin: 16px auto 0;
       background: var(--card);
       border:1px solid var(--line);
       border-radius:20px;
@@ -67,14 +144,19 @@
       display:flex;
       justify-content:center;
     }
-    .hero img{
-      width:50%;
-      max-width:440px;
-      height:auto;
-      border-radius:10px;
-      border:none;
-      outline:none;
+    .hero .frame{
+      width:56%;
+      max-width:520px;
+      border-radius: var(--img-radius);
+      overflow:hidden;
       box-shadow: 0 6px 18px rgba(0,0,0,.4);
+    }
+    .hero img{
+      width:100%;
+      height:auto;
+      display:block;
+      border:none; outline:none;
+      clip-path: inset(var(--crop-top) var(--crop-right) var(--crop-bottom) var(--crop-left));
     }
 
     .title{
@@ -147,18 +229,48 @@
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <a class="ghost-btn" href="http://jthair.art">Back to Main Page</a>
-  </div>
+
+  <!-- Sticky Top Menu -->
+  <header class="site-header">
+    <nav class="top-nav">
+      <!-- Left: Back to Main Page -->
+      <div class="nav-left">
+        <a class="btn-ghost" href="https://jthair.art/">← Back to Main Page</a>
+      </div>
+
+      <!-- Center: Services dropdown + Deals + Referrals -->
+      <div class="nav-center">
+        <ul class="nav-list">
+          <li class="dropdown">
+            <button class="dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">
+              Services <span class="caret">▾</span>
+            </button>
+            <div class="dropdown-menu" role="menu">
+              <a href="https://jthair.github.io/Balayage/">Balayage</a>
+              <a href="https://jthair.github.io/Foilayage/">Foilayage</a>
+            </div>
+          </li>
+          <li><a class="nav-link" href="https://jthair.github.io/Deals/">Deals</a></li>
+          <li><a class="nav-link" href="https://jthair.github.io/Deals/">Referrals</a></li>
+        </ul>
+      </div>
+
+      <!-- Right side empty -->
+      <div class="nav-right"></div>
+    </nav>
+  </header>
 
   <main class="wrap">
     <article class="card">
+
       <section class="hero">
-        <img src="https://i.imgur.com/AZThYpV_d.png?maxwidth=520&shape=thumb&fidelity=high" alt="Dry haircutting technique in Houston salon">
+        <div class="frame">
+          <img src="https://i.imgur.com/AZThYpV_d.png?maxwidth=520&shape=thumb&fidelity=high" alt="Dry haircutting technique in Houston salon">
+        </div>
       </section>
 
       <header class="title">
-        <h1>The Art Of Dry Cutting ✂️ | Best Stylist in Houston</h1>
+        <h1>The Art Of Dry Cutting ✂️</h1>
       </header>
 
       <section class="content">
